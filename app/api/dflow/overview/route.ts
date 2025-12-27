@@ -6,11 +6,25 @@ const MAX_PAGES = 40;
 const MAX_TRADE_PAGES = 20;
 
 const API_KEY = process.env.DFLOW_API_KEY;
+const METRIC_UPPER_BOUND = 1e18;
 
 function requireApiKey() {
   if (!API_KEY) {
     throw new Error('DFLOW_API_KEY is not configured');
   }
+}
+
+function sanitizeMetric(value: unknown) {
+  const numeric = Number(value);
+  if (!Number.isFinite(numeric) || numeric < 0) {
+    return 0;
+  }
+
+  if (numeric >= METRIC_UPPER_BOUND) {
+    return 0;
+  }
+
+  return numeric;
 }
 
 async function dflowFetch(path: string) {
@@ -251,20 +265,20 @@ export async function GET() {
     const categories = new Map<string, { volume: number; events: number }>();
 
     for (const event of events) {
-      const volume = Number(event?.volume ?? 0);
-      const volume24h = Number(event?.volume24h ?? 0);
-      const liquidity = Number(event?.liquidity ?? 0);
-      const openInterest = Number(event?.openInterest ?? 0);
+      const volume = sanitizeMetric(event?.volume ?? 0);
+      const volume24h = sanitizeMetric(event?.volume24h ?? 0);
+      const liquidity = sanitizeMetric(event?.liquidity ?? 0);
+      const openInterest = sanitizeMetric(event?.openInterest ?? 0);
 
-      totals.volume += Number.isFinite(volume) ? volume : 0;
-      totals.volume24h += Number.isFinite(volume24h) ? volume24h : 0;
-      totals.liquidity += Number.isFinite(liquidity) ? liquidity : 0;
-      totals.openInterest += Number.isFinite(openInterest) ? openInterest : 0;
+      totals.volume += volume;
+      totals.volume24h += volume24h;
+      totals.liquidity += liquidity;
+      totals.openInterest += openInterest;
 
       const series = seriesMap.get(event?.seriesTicker ?? '');
       const category = series?.category || 'Other';
       const current = categories.get(category) || { volume: 0, events: 0 };
-      current.volume += Number.isFinite(volume) ? volume : 0;
+      current.volume += volume;
       current.events += 1;
       categories.set(category, current);
     }
