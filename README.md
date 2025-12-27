@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Dflow-Kalshi Solana Dashboard
+
+A read-only analytics dashboard for Kalshi prediction markets on Solana, powered by DFlow. It aggregates market metadata, liquidity, and volume trends into a single visual overview.
+
+## Features
+
+- 30-day volume trend chart from trade prints
+- Category breakdown by series
+- Top markets by volume table
+- Summary KPIs for volume, liquidity, open interest, and outcome tokens
+- Server-side aggregation to keep API keys off the client
+
+## Tech Stack
+
+- Next.js 16 (App Router)
+- TypeScript
+- Tailwind CSS v4
+- DFlow Prediction Market Metadata API
 
 ## Getting Started
 
-First, run the development server:
+### Install
+
+```bash
+npm install
+```
+
+### Environment Variables
+
+Create `.env.local` in the project root:
+
+```env
+DFLOW_API_KEY=your_dflow_api_key
+```
+
+You can copy `.env.example` and fill in the value.
+
+### Run Dev Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+```
 
-## Learn More
+## Data Sources
 
-To learn more about Next.js, take a look at the following resources:
+Server-side aggregation lives in `app/api/dflow/overview` and pulls from:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `https://prediction-markets-api.dflow.net/api/v1/events`
+- `https://prediction-markets-api.dflow.net/api/v1/markets`
+- `https://prediction-markets-api.dflow.net/api/v1/series`
+- `https://prediction-markets-api.dflow.net/api/v1/outcome_mints`
+- `https://prediction-markets-api.dflow.net/api/v1/trades`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+All data is read-only; no trading or order execution occurs.
 
-## Deploy on Vercel
+## Deployment (Vercel)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1) Import the repo
+2) Set `DFLOW_API_KEY` in Vercel project settings
+3) Deploy
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## License
+
+MIT

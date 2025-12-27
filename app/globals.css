@@ -1,26 +1,130 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f7f2e9;
+  --foreground: #101317;
+  --border: #e4ddd3;
+  --grid: #e4ddd3;
+  --pm-bg: #f7f2e9;
+  --pm-ink: #101317;
+  --pm-ink-muted: #4a4f57;
+  --pm-card: #fffdf7;
+  --pm-border: #e4ddd3;
+  --pm-accent: #1ea896;
+  --pm-accent-strong: #0f7f72;
+  --pm-warm: #f2b705;
+  --pm-sky: #7ab6d6;
+  --pm-shadow: 0 24px 60px rgba(16, 19, 23, 0.12);
+  --pm-font-body: "Space Grotesk", "Segoe UI", sans-serif;
+  --pm-font-display: "Fraunces", "Times New Roman", serif;
+  --pm-font-mono: "SFMono-Regular", "SF Mono", "Menlo", "Monaco", "Consolas", "Liberation Mono", monospace;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-border: var(--border);
+  --color-grid: var(--grid);
+  --font-sans: var(--pm-font-body);
+  --font-mono: var(--pm-font-mono);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--pm-bg);
+  color: var(--pm-ink);
+  font-family: var(--pm-font-body);
+}
+
+.dashboard-bg {
+  background: radial-gradient(circle at 15% 20%, rgba(122, 182, 214, 0.25), transparent 55%),
+    radial-gradient(circle at 85% 15%, rgba(30, 168, 150, 0.25), transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(242, 183, 5, 0.22), transparent 55%),
+    linear-gradient(120deg, #f7f2e9 10%, #eef4f8 45%, #f9efe5 90%);
+}
+
+.dashboard-shell {
+  position: relative;
+  overflow: hidden;
+}
+
+.dashboard-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(40px);
+  opacity: 0.55;
+  animation: float 14s ease-in-out infinite;
+  z-index: 0;
+}
+
+.dashboard-orb.orb-a {
+  width: 320px;
+  height: 320px;
+  background: rgba(30, 168, 150, 0.35);
+  top: -120px;
+  right: -80px;
+}
+
+.dashboard-orb.orb-b {
+  width: 260px;
+  height: 260px;
+  background: rgba(122, 182, 214, 0.35);
+  bottom: -120px;
+  left: -60px;
+  animation-delay: -3s;
+}
+
+.dashboard-orb.orb-c {
+  width: 200px;
+  height: 200px;
+  background: rgba(242, 183, 5, 0.35);
+  top: 45%;
+  right: 12%;
+  animation-delay: -6s;
+}
+
+.panel {
+  background: var(--pm-card);
+  border: 1px solid var(--pm-border);
+  box-shadow: var(--pm-shadow);
+}
+
+.text-muted {
+  color: var(--pm-ink-muted);
+}
+
+.reveal {
+  animation: riseIn 0.9s ease-out both;
+}
+
+.reveal-delay-1 {
+  animation-delay: 0.1s;
+}
+
+.reveal-delay-2 {
+  animation-delay: 0.2s;
+}
+
+.reveal-delay-3 {
+  animation-delay: 0.3s;
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-16px);
+  }
 }
